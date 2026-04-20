@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-pathway-anno"
+version = "0.1.0"
+description = "Annotate enrichment pathway clusters using large language models"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.92.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+retrieval = ["requests>=2.28"]
+dev = ["pytest", "pytest-asyncio", "requests>=2.28"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_pathway_anno"]
